@@ -1,0 +1,7 @@
+# pnpm v11+ reads only auth/registry settings from .npmrc; every other
+# setting belongs here. `allowBuilds` says which dependencies may run an
+# install script. These ship prebuilt files, so they don't need to.
+allowBuilds:
+  esbuild: false
+  sharp: false
+  unrs-resolver: false

@@ -1,0 +1,273 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* The website's own look: green, sand and gold, Georgia and Arial. The site
+   is light only, so there are no dark-mode colours here. */
+:root {
+  --background: #f5f3ed;
+  --foreground: #1c3028;
+  --card: #fffefa;
+  --surface: #eeede5;
+  --nav: #f9f8f3;
+  --primary: #244d3d;
+  --primary-foreground: #fffefa;
+  --deep: #18382b;
+  --topbar: #203e33;
+  --topbar-foreground: #dce3da;
+  --muted-foreground: #59635a;
+  --ink-soft: #42544b;
+  --sand: #d3b77e;
+  --sand-light: #e0c995;
+  --sand-foreground: #1b3328;
+  --accent-ink: #775c2b;
+  --gold: #b99b64;
+  --gold-light: #e0cc9b;
+  --border: #deded3;
+  --input: #cdcec0;
+  /* The focus outline. Dark areas swap it for the light gold: see on-dark. */
+  --ring: #775c2b;
+  --whatsapp: #4d704c;
+  --facebook: #1877f2;
+  --instagram: #d62976;
+  --youtube: #e60000;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-surface: var(--surface);
+  --color-nav: var(--nav);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-deep: var(--deep);
+  --color-topbar: var(--topbar);
+  --color-topbar-foreground: var(--topbar-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-ink-soft: var(--ink-soft);
+  --color-sand: var(--sand);
+  --color-sand-light: var(--sand-light);
+  --color-sand-foreground: var(--sand-foreground);
+  --color-accent-ink: var(--accent-ink);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-whatsapp: var(--whatsapp);
+  --color-facebook: var(--facebook);
+  --color-instagram: var(--instagram);
+  --color-youtube: var(--youtube);
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --shadow-soft: 0 24px 55px -30px rgb(27 54 34 / 0.36);
+  --shadow-card: 0 18px 44px -28px rgb(36 77 61 / 0.4);
+  --shadow-lift: 0 26px 50px -30px rgb(36 77 61 / 0.48);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    background-color: var(--background);
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :where(a, button, input, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--sand);
+    color: var(--sand-foreground);
+  }
+}
+
+@layer components {
+  .site-wrap {
+    width: min(1320px, 88%);
+    margin-inline: auto;
+  }
+
+  .site-wrap-narrow {
+    width: min(1040px, 88%);
+    margin-inline: auto;
+  }
+
+  .section-shell {
+    padding-block: 6.25rem;
+  }
+
+  .eyebrow {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    color: var(--accent-ink);
+  }
+
+  .on-dark {
+    --ring: var(--gold-light);
+  }
+
+  .on-dark .eyebrow {
+    color: var(--gold-light);
+  }
+
+  .text-link {
+    font-weight: 700;
+    color: var(--primary);
+    text-decoration: underline 1px var(--gold);
+    text-underline-offset: 4px;
+    transition: opacity 0.2s;
+  }
+
+  .text-link:hover {
+    opacity: 0.7;
+  }
+
+  .home-hero-pattern {
+    background-color: var(--deep);
+    background-image:
+      linear-gradient(
+        90deg,
+        rgb(16 34 27 / 0.96) 0%,
+        rgb(19 37 30 / 0.88) 42%,
+        rgb(20 36 30 / 0.52) 100%
+      ),
+      linear-gradient(0deg, rgb(14 27 22 / 0.46), transparent 44%),
+      url("/images/hero-pattern.webp");
+    background-position: center;
+    background-size: cover;
+  }
+
+  .home-hero-video-overlay {
+    background-image:
+      linear-gradient(
+        90deg,
+        rgb(16 34 27 / 0.92) 0%,
+        rgb(19 37 30 / 0.84) 40%,
+        rgb(20 36 30 / 0.46) 72%,
+        rgb(20 36 30 / 0.3) 100%
+      ),
+      linear-gradient(0deg, rgb(14 27 22 / 0.45), transparent 44%);
+  }
+
+  .cta-pattern {
+    background-color: var(--deep);
+    background-image:
+      linear-gradient(rgb(24 56 43 / 0.93), rgb(24 56 43 / 0.95)),
+      url("/images/hero-pattern.webp");
+    background-position: center;
+    background-size: cover;
+  }
+
+  .reveal {
+    animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .reveal-delay-1 {
+    animation-delay: 0.1s;
+  }
+
+  .reveal-delay-2 {
+    animation-delay: 0.2s;
+  }
+
+  .reveal-delay-3 {
+    animation-delay: 0.3s;
+  }
+
+  /* Below a full desktop the text reaches the bright part of the video, so the
+     dark side goes further across. */
+  @media (max-width: 1279px) {
+    .home-hero-video-overlay {
+      background-image: linear-gradient(
+        90deg,
+        rgb(16 34 27 / 0.92) 0%,
+        rgb(19 37 30 / 0.82) 82%,
+        rgb(20 36 30 / 0.5) 100%
+      );
+    }
+  }
+
+  @media (max-width: 767px) {
+    .site-wrap,
+    .site-wrap-narrow {
+      width: 90%;
+    }
+
+    .section-shell {
+      padding-block: 4.5rem;
+    }
+
+    /* On a phone the text covers the whole video, so all of it is darker. */
+    .home-hero-video-overlay {
+      background-image: linear-gradient(
+        90deg,
+        rgb(16 34 27 / 0.9),
+        rgb(20 36 30 / 0.78)
+      );
+    }
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
