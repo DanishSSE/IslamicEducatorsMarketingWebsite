@@ -1,0 +1,29 @@
+# Store text files with LF line endings in the repo. The app is built and
+# deployed on Linux (Coolify/Docker), and this overrides core.autocrlf.
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# Binary files: no line-ending conversion, no text diff
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.avif  binary
+*.ico   binary
+*.pdf   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.eot   binary
+*.mp4   binary
+*.webm  binary
+*.zip   binary
+
+# Lockfile: generated, hide from diffs and GitHub language stats
+pnpm-lock.yaml -diff linguist-generated=true

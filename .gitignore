@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment variables (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# School records: they hold children's names and payments, and staff names
+*.xlsx
+*.xls
+*.csv
+*.dat
+*[Aa]tt*.txt
+
+# Tests
+coverage/
+
+# Logs
+*.log
+
+# Deploy and tooling
+.vercel/
+.sentryclirc
+
+# Secrets and certificates
+*.pem
+
+# AI coding tools (local, per-developer settings)
+.claude/settings.local.json
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
